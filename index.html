@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;">
+    <div id="container"></div>
+    <h1 style="
+    color: palevioletred;
+    font-family: sans-serif;
+
+    ">Generate random</h1>
+    <h3
+    style="
+    color: plum;
+    text-transform: uppercase;
+    font-family: sans-serif;"
+    >yes or no</h3>
+    <button id="btn" 
+    style="
+    border-radius: 10px; 
+    background-color: lightpink; 
+    padding: 10px; 
+    border: none;
+    width: 100px;
+    cursor: pointer;
+    color: white;
+    ">generate</button>
+
+    <script>
+        const url = "https://yesno.wtf/api"
+
+        const container = document.getElementById("container");
+        const btn = document.getElementById("btn");
+
+       async function randomGenerate() {
+
+            const response = await fetch(url)
+
+            const data = await response.json()
+
+            console.log(data)
+
+            container.innerHTML = `
+                <h2>${data.answer}</h2>
+                <img src="${data.image}" width="300">
+            `
+        }
+        btn.addEventListener("click", randomGenerate )
+    </script>
+</body>
+</html>
